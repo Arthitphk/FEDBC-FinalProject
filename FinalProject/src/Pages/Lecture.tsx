@@ -1,10 +1,9 @@
-import axios from 'axios';
-import { useSearchParams } from "react-router-dom";
+import { useCourseDetail } from '../api/courses'
+import CourseError from '../Components/CourseError'
 import CoursesImg from "../Components/CoursesImg"
 import { Link } from "react-router-dom";
 import Footer from "../Components/Footer";
 import Navbar from "../Components/Navbar"
-import { useEffect, useState } from "react";
 import {
     PlayArrow,
     CheckCircle,
@@ -17,54 +16,8 @@ import {
 } from '@mui/icons-material';
 import { Loading } from '../Components/Loading'
 
-
-
-// const people = [
-//     {
-//         name: 'John Bing Xina ',
-//         role: 'CEO, Programmer',
-//         imageUrl: { Images },
-//     }
-// ]
-
-
-type Courses = {
-    id: number;
-    name: string;
-    description: string;
-    category: string;
-}
-
-
 const Lecture = () => {
-    const [searchParams] = useSearchParams()
-    const coursesid = searchParams.get('course_id')
-    const [coursesDetail, setCoursesDetail] = useState<Courses | null>(null);
-    const [loading, setLoading] = useState(true)
-
-
-
-
-    useEffect(() => {
-        async function courseLesson() {
-            try {
-                const response = await axios.get(`https://7d501367-4615-4a19-9b28-489c83cb8582-00-uzzhfldkfse1.sisko.replit.dev/courses/${coursesid}`);
-                setCoursesDetail(response.data);
-            } catch (error) {
-                console.error(error);
-            } finally {
-                setLoading(false)
-            }
-        }
-        courseLesson()
-    }, [coursesid]);
-
-
-    <Link to={`/Lesson?course_id=${coursesid}`}>
-
-    </Link>
-
-
+    const { data: coursesDetail, loading, error } = useCourseDetail()
 
     return (
         <div>
@@ -72,6 +25,8 @@ const Lecture = () => {
 
             {loading ? (
                 <Loading />
+            ) : !coursesDetail ? (
+                <CourseError message={error} />
             ) : (<div className="min-h-screen dark:bg-gray-800 font-sans bg-[#f8fafc] text-slate-900">
                 {/* Main Content Area */}
                 <main className="max-w-7xl mx-auto py-4 md:py-10 px-4 sm:px-6 lg:px-12">
@@ -81,11 +36,11 @@ const Lecture = () => {
                             {/* Placeholder Image using a styled div */}
 
                             <div className="absolute flex flex-col items-center justify-center ">
-                                <img className="w-full  object-cover rounded-3xl aspect-video" alt="Card Image" src={CoursesImg(Number(coursesid))} />
+                                <img className="w-full  object-cover rounded-3xl aspect-video" alt="Card Image" src={CoursesImg(coursesDetail.id)} />
                                 <p className="text-slate-400 font-medium text-sm md:text-base"></p>
                             </div>
                             <div className="absolute inset-0 flex items-center justify-center z-20">
-                                <Link to={`/Lesson?course_id=${coursesid}`}>
+                                <Link to={`/Lesson?course_id=${coursesDetail.id}`}>
                                     <button className="group/btn flex items-center gap-3 px-8 py-4 bg-white/20 backdrop-blur-xl border border-white/40 rounded-3xl shadow-2xl hover:bg-indigo-600 transition-all duration-500 hover:scale-110 active:scale-95">
                                         <div className="w-12 h-12 bg-teal-700 rounded-2xl flex items-center justify-center group-hover/btn:bg-white transition-colors">
                                             <PlayArrow className="text-white group-hover/btn:text-indigo-600 !text-3xl" />
@@ -117,7 +72,7 @@ const Lecture = () => {
                                         <AccessTime className="!text-xs md:!text-sm" /> ศึกษาได้ทันที
                                     </span>
                                 </div>
-                                <p className="text-sm md:text-lg font-bold text-slate-800 leading-tight">ภาพประกอบ: {coursesDetail?.name}</p>
+                                <p className="text-sm md:text-lg font-bold text-slate-800 leading-tight">ภาพประกอบ: {coursesDetail.name}</p>
                             </div>
                         </div>
                     </div>
@@ -135,7 +90,7 @@ const Lecture = () => {
                             </div>
 
                             <p className="text-base md:text-lg dark:text-white leading-relaxed mb-8">
-                                ยินดีต้อนรับเข้าสู่บทเรียน <span className="text-teal-500 font-bold underline decoration-indigo-200 underline-offset-4">{coursesDetail?.name}</span> ในส่วนนี้เราจะพาคุณไปเจาะลึกถึงแก่นความรู้ที่จำเป็น พร้อมกรณีศึกษาที่สามารถนำไปปรับใช้ได้จริงทันที
+                                ยินดีต้อนรับเข้าสู่บทเรียน <span className="text-teal-500 font-bold underline decoration-indigo-200 underline-offset-4">{coursesDetail.name}</span> ในส่วนนี้เราจะพาคุณไปเจาะลึกถึงแก่นความรู้ที่จำเป็น พร้อมกรณีศึกษาที่สามารถนำไปปรับใช้ได้จริงทันที
                             </p>
 
                             {/* Info Box */}
@@ -225,13 +180,13 @@ const Lecture = () => {
 
             {/* <div className='container mx-auto mt-10'>
             <div className=" p-4 bg-white dark:bg-gray-700 rounded-3xl shadow-md ml-5 mr-5  ">
-                <img className="w-full  object-cover rounded-3xl" alt="Card Image" src={CoursesImg(Number(coursesid))}/>
+                <img className="w-full  object-cover rounded-3xl" alt="Card Image" src={CoursesImg(coursesDetail.id)}/>
                 <div className="p-4 flex flex-row gap-5 flex-wrap justify-between">
                     <div className='py-5'>
-                        <h1 className="text-xl  font-bold dark:text-white mb-5">{coursesDetail?.name}</h1>
-                        <p className="text-gray-600 dark:text-white mb-5">{coursesDetail?.description}</p>
+                        <h1 className="text-xl  font-bold dark:text-white mb-5">{coursesDetail.name}</h1>
+                        <p className="text-gray-600 dark:text-white mb-5">{coursesDetail.description}</p>
                         <h2 className='text-xl  font-semibold dark:text-white mb-5'>Courese Contents</h2>
-                        <Link to={`/Lesson?course_id=${coursesid}`}>
+                        <Link to={`/Lesson?course_id=${coursesDetail.id}`}>
                             <button className="text-gray-600 dark:text-white text-xl  font-bold  cursor-pointer   hover:underline text-wrap"> 
                                 Lesson: Start thinking like Programmer 
                             </button>

@@ -1,5 +1,4 @@
-import { useEffect, useState } from "react";
-import axios from "axios";
+import { useCourses } from '../api/courses'
 import CoursesImg from "./CoursesImg"
 import { Link } from "react-router-dom";
 import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
@@ -7,53 +6,22 @@ import PublishIcon from '@mui/icons-material/Publish';
 import { Loading } from "./Loading";
 
 
-
-type Courses = {
-    id: number;
-    name: string;
-    description: string;
-    category: string;
-    level: string;
-}
-
-
-
-
-
-const AllCourses = () => {
-
-    const [data, setData] = useState<Courses[]>([]);
-    const [loading, setLoading] = useState<boolean>(true)
-
-    useEffect(() => {
-        async function Allcourse() {
-            try {
-                const response = await axios.get(`https://7d501367-4615-4a19-9b28-489c83cb8582-00-uzzhfldkfse1.sisko.replit.dev/courses`);
-                setData(response.data);
-            } catch (error) {
-                console.error(error);
-            } finally {
-             setLoading(false)
-            }
-        }
-        Allcourse();
-    }, []);
-
-
+const AllCourses = ({ category }: { category?: string }) => {
+    const { data, loading, error } = useCourses(category)
 
     return (
 
         <div>
             <div className="mx-auto max-w-7xl mb-12">
                 <header className="mb-12 text-center md:text-left">
-                    <h1 className="text-4xl font-extrabold text-slate-900 dark:text-white">คอร์สเรียนทั้งหมด</h1>
+                    <h1 className="text-4xl font-extrabold text-slate-900 dark:text-white">{category ?? 'คอร์สเรียนทั้งหมด'}</h1>
                 </header>
 
                 {loading ?  (
                     <Loading/>
                 ) : (
                 <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 p-5">
-                    {data.map((courses: Courses) => (
+                    {data.map((courses) => (
                         <div key={courses.id}>
                             <div className="group relative flex flex-col overflow-hidden rounded-2xl dark:bg-gray-700  shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-xl border dark:border-gray-700  ">
                                 <div className="relative h-44 w-full overflow-hidden bg-slate-200">
@@ -104,8 +72,8 @@ const AllCourses = () => {
                 </div>)}
             </div>
 
-            {loading && data.length === 0 && (
-                <div className="text-center py-20 dark:text-white">ไม่พบข้อมูลคอร์สเรียนในขณะนี้</div>
+            {!loading && data.length === 0 && (
+                <div className="text-center py-20 dark:text-white">{error ?? 'ไม่พบข้อมูลคอร์สเรียนในขณะนี้'}</div>
             )}
 
         </div>

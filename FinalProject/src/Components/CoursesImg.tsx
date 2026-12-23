@@ -1,28 +1,25 @@
-const CourseImg = (courseId: number): string => {
+import python from '../Images/pthon.png'
+import javascript from '../Images/JS.jpg'
+import tensorflow from '../Images/tensorflow.jpg'
+import dataScience from '../Images/data-science-R.jpg'
+import design from '../Images/uiux_text_2.jpg'
+import mobile from '../Images/AppDevelopment.jpg'
+import analytics from '../Images/business-data-analysis.jpg'
+import devOps from '../Images/DevOps.jpg'
+import typescript from '../Images/typescript.jpeg'
 
+const images: Record<number, string> = {
+  1: python,
+  2: javascript,
+  3: tensorflow,
+  4: dataScience,
+  5: design,
+  6: mobile,
+  7: analytics,
+  8: devOps,
+  9: typescript,
+}
 
-    switch (courseId) {
-      case 1:
-        return "src/Images/pthon.png";
-      case 2:
-        return "src/Images/JS.jpg";
-      case 3:
-        return "src/Images/tensorflow.jpg";
-      case 4:
-        return "src/Images/data-science-R.jpg";
-      case 5:
-        return "src/Images/uiux_text_2.jpg";
-      case 6:
-        return "src/Images/AppDevelopment.jpg";
-      case 7:
-        return "src/Images/business-data-analysis.jpg";
-      case 8:
-        return "src/Images/DevOps.jpg";
-      case 9:
-        return "src/Images/typescript.jpeg";
-      default:
-        return "";
-    }
-  };
-  
-  export default CourseImg;
+export default function CoursesImg(courseId: number) {
+  return images[courseId] ?? ''
+}

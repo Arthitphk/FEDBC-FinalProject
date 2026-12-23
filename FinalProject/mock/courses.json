@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "name": "Intro to Python",
+    "description": "Learn the basics of Python, a popular programming language for both beginners and experts.",
+    "category": "Programming Fundamentals",
+    "level": "Beginner"
+  },
+  {
+    "id": 2,
+    "name": "Advanced JavaScript",
+    "description": "Take your JavaScript skills to the next level with this advanced course.",
+    "category": "Web Development",
+    "level": "Advanced"
+  },
+  {
+    "id": 3,
+    "name": "Machine Learning with TensorFlow",
+    "description": "Learn how to build machine learning models using the popular TensorFlow library.",
+    "category": "Machine Learning",
+    "level": "Beginner"
+  },
+  {
+    "id": 4,
+    "name": "Data Science with R",
+    "description": "Explore the world of data science using the R programming language.",
+    "category": "Data Science",
+    "level": "Intermediate"
+  },
+  {
+    "id": 5,
+    "name": "UX / UI",
+    "description": "foundational skills to create intuitive, visually engaging digital products for web and mobile.",
+    "category": "Web Design",
+    "level": "Beginner"
+  },
+  {
+    "id": 6,
+    "name": "Mobile App Development",
+    "description": "ransitioning from platform-specific development to a Cross-Platform approach allows you to maintain a single codebase.",
+    "category": "Mobile Development",
+    "level": "Intermediate"
+  },
+  {
+    "id": 7,
+    "name": "Data Science & Analytics",
+    "description": "Transform complex numbers into easy-to-understand visuals and stories.",
+    "category": "Data Science",
+    "level": "Advanced"
+  },
+  {
+    "id": 8,
+    "name": "Cloud Computing & DevOps",
+    "description": "Foundation your system on AWS, Azure, or Google Cloud. Learn to manage containers with Kubernetes.",
+    "category": "Web Design",
+    "level": "Intermediate"
+  },
+  {
+    "id": 9,
+    "name": "Advanced TypeScript",
+    "description": "Take your JavaScript skills to the next level with this advanced course.",
+    "category": "Web Development",
+    "level": "Advanced"
+  }
+]

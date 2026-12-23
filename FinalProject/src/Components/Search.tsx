@@ -1,45 +1,16 @@
-import { useState, useEffect, useMemo } from 'react'
+import { useState, useMemo } from 'react'
 import SearchIcon from '@mui/icons-material/Search';
-import axios from "axios";
+import { useCourses } from '../api/courses'
 import MenuBookIcon from '@mui/icons-material/MenuBook';
 import CloseIcon from '@mui/icons-material/Close';
 import CircularProgress from '@mui/material/CircularProgress';
 import ErrorOutlineIcon from '@mui/icons-material/ErrorOutline';
 import { Link } from "react-router-dom";
-type Courses = {
-    id: number;
-    name: string;
-    description: string;
-    category: string;
-}
-
-
 
 const Search = () => {
-    const [courses, setCourses] = useState<Courses[]>([]);
+    const { data: courses, loading: isLoading, error } = useCourses()
     const [searchTerm, setSearchTerm] = useState('');
     const [isFocused, setIsFocused] = useState(false);
-    const [isLoading, setIsLoading] = useState(false);
-    const [error, setError] = useState<string | null>(null);
-
-
-
-
-    useEffect(() => {
-        async function Allcourse() {
-            setIsLoading(true);
-            setError(null);
-            try {
-                const response = await axios.get(`https://7d501367-4615-4a19-9b28-489c83cb8582-00-uzzhfldkfse1.sisko.replit.dev/courses`);
-                setCourses(response.data);
-            } catch (error) {
-                console.error(error);
-            } finally {
-                setIsLoading(false)
-            }
-        }
-        Allcourse();
-    }, []);
 
     //  กรองข้อมูล
     const filteredCourse = useMemo(() => {
